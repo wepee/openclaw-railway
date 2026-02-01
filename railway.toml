@@ -1,0 +1,37 @@
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "node dist/index.js"
+healthcheckPath = "/health"
+healthcheckTimeout = 100
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 10
+
+[[deploy.environmentVariables]]
+name = "PORT"
+value = "8080"
+
+[[deploy.environmentVariables]]
+name = "NODE_ENV"
+value = "production"
+
+[[deploy.environmentVariables]]
+name = "OPENCLAW_STATE_DIR"
+value = "/data/.openclaw"
+
+[[deploy.environmentVariables]]
+name = "OPENCLAW_WORKSPACE_DIR"
+value = "/data/workspace"
+
+[[deploy.environmentVariables]]
+name = "OPENCLAW_GATEWAY_TOKEN"
+generate = true
+
+[[deploy.environmentVariables]]
+name = "SETUP_PASSWORD"
+generate = true
+
+[deploy.volumes]
+openclaw-data = "/data"
